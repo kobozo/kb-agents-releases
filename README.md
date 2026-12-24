@@ -127,7 +127,7 @@ tailnet keeps its tailnet address.
 | `--public-bind <ip>` | where that port listens (default `127.0.0.1`) |
 | `--trusted-proxies <ips>` | addresses of a reverse proxy on another machine, comma separated |
 | `--channel stable\|beta\|edge` | which releases this host follows (default `stable`) |
-| `--auto-update on\|off` | install new releases of the channel by itself, within ten minutes (default `off`) |
+| `--auto-update on\|off` | install new releases of the channel by itself, at night (default `on`; a host installed before keeps its setting) |
 | `--tailscale` | also (or only) the tailnet address |
 | `--ts-authkey <key>` | join the tailnet unattended, implies `--tailscale` (prefer `TS_AUTHKEY`) |
 | `--ts-hostname <name>` | the machine name in the tailnet (default: the hostname) |
@@ -172,10 +172,20 @@ sudo kb-agents update            # to the newest release of the channel
 sudo kb-agents update --to 2026.12.10   # to one specific version, also back
 sudo kb-agents rollback          # back to the previous release
 sudo kb-agents logs -f           # the app's journal
-sudo kb-agents configure --channel beta --auto-update on
+sudo kb-agents configure --auto-update on    # or off
+sudo kb-agents configure --channel beta      # follow another channel
 sudo kb-agents owner-link        # a new owner link, while there is no owner yet
 ```
 
+- **Automatic updates.** Between 03:30 and 05:00 (the host's clock) the host
+  installs what its channel offers. New installs have this on; turn it off with
+  `sudo kb-agents configure --auto-update off`. Hosts installed before
+  automatic updates became the default stay as they were: `sudo kb-agents status`
+  shows the setting, `sudo kb-agents configure --auto-update on` turns it on.
+- After a `rollback`, or `update --to` an older version, automatic updates skip
+  the release you left and go on with the next one. A release that fails to
+  activate three nights in a row is skipped too; `sudo kb-agents update` still
+  tries it.
 - An update that is not healthy is rolled back by itself.
 - `rollback` puts the previous release back; database migrations that the
   newer release ran stay in place.
