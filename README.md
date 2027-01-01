@@ -248,6 +248,8 @@ Every release holds:
   its dependencies;
 - `kb-agents` (the CLI) with `kb-agents.sig`, and `install.sh`;
 - `kb-agents-update.service` and `.timer` (automatic updates);
+- `Kobozo-android.apk` (stable and beta, a few minutes after the release): the
+  Android app;
 - `manifest.json` with its Ed25519 signature, and `SHA256SUMS`.
 
 The release public key is built into `install.sh` and `kb-agents`; a host
@@ -256,6 +258,16 @@ refuses anything the release key did not sign. To check a download by hand:
 ```bash
 sha256sum -c SHA256SUMS --ignore-missing
 ```
+
+## Android app
+
+Open this on the phone to install the newest stable version (Android 9 or
+newer; allow your browser to install apps when Android asks):
+
+<https://github.com/kobozo/kb-agents-releases/releases/latest/download/Kobozo-android.apk>
+
+Install a newer apk over the old one to update. The app from Google Play has
+another signature: remove one before you install the other.
 
 ## Uninstall
 
