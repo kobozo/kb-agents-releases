@@ -293,6 +293,10 @@ hand once the data may go.
   service account; the installer sets a range inside the container.
 - **Tailscale: "tagged devices" or no owner**: the auth key had tags. Make one
   without, `sudo tailscale logout`, run the installer again with the new key.
+- **The sign-in screen does not sign in through Tailscale**: it says why. Either
+  the phone uses the public address (open the `ts.net` address instead), or the
+  Tailscale account on the phone has no user here: choose the account of the
+  user in the Tailscale app, or let the owner invite that address.
 - **Tailscale: `tailscale serve` fails**: HTTPS certificates are off in the tailnet.
 - Logs: `sudo kb-agents logs -f`, and the CLI's own log in
   `/var/log/kb-agents-update.log`.
