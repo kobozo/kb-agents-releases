@@ -266,7 +266,8 @@ newer; allow your browser to install apps when Android asks):
 
 <https://github.com/kobozo/kb-agents-releases/releases/latest/download/Kobozo-android.apk>
 
-Install a newer apk over the old one to update. The app from Google Play has
+Install a newer apk over the old one to update; the app shows a notice when there is
+a newer stable version. The app from Google Play has
 another signature: remove one before you install the other.
 
 ## Uninstall
